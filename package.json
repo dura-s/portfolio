@@ -3,12 +3,12 @@
   "version": "1.0.0",
   "description": "Advanced portfolio website with TypeScript",
   "scripts": {
-    "build": "tsc",
-    "watch": "tsc --watch",
-    "dev": "tsc --watch"
+    "build": "node ./node_modules/typescript/bin/tsc",
+    "watch": "node ./node_modules/typescript/bin/tsc --watch",
+    "dev": "node ./scripts/dev.mjs",
+    "start": "node ./scripts/dev.mjs"
   },
   "devDependencies": {
     "typescript": "^5.3.3"
   }
 }
-

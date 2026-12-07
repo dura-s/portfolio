@@ -2,251 +2,646 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Dureti Siraj | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dureti Siraj — Frontend Developer &amp; UI/UX Designer</title>
+  <meta
+    name="description"
+    content="Portfolio of Dureti Siraj (dura-s) — Computer Science student at Ambo University, Frontend Developer &amp; UI/UX Designer crafting interactive TypeScript, React, and Figma experiences."
+  />
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="style.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
 
   <!-- Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+  <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    rel="stylesheet"
+  />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Ambient interactive canvas & cursor halo -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div id="cursor-halo" class="cursor-halo" aria-hidden="true"></div>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
-  <header class="header">
-    <div class="logo">Dureti<span>.</span></div>
-    <nav class="nav">
+  <!-- Floating Section Rail -->
+  <aside class="section-rail" aria-label="Section progress">
+    <a href="#home" data-rail="home" class="rail-dot active" title="Home"><span>Home</span></a>
+    <a href="#about" data-rail="about" class="rail-dot" title="About &amp; GitHub"><span>About</span></a>
+    <a href="#skills" data-rail="skills" class="rail-dot" title="Skills"><span>Skills</span></a>
+    <a href="#projects" data-rail="projects" class="rail-dot" title="Projects"><span>Projects</span></a>
+    <a href="#design" data-rail="design" class="rail-dot" title="UI/UX Design"><span>Design</span></a>
+    <a href="#contact" data-rail="contact" class="rail-dot" title="Contact"><span>Contact</span></a>
+  </aside>
+
+  <!-- Header -->
+  <header class="header" id="site-header">
+    <a href="#home" class="logo" data-section="home">
+      <span class="logo-mark" aria-hidden="true">DS</span>
+      <span class="logo-text">Dureti<span class="accent-dot">.</span></span>
+    </a>
+
+    <nav class="nav" id="main-nav" aria-label="Primary navigation">
       <a href="#home" data-section="home" class="nav-link active">Home</a>
       <a href="#about" data-section="about" class="nav-link">About</a>
+      <a href="#skills" data-section="skills" class="nav-link">Skills</a>
       <a href="#projects" data-section="projects" class="nav-link">Projects</a>
       <a href="#design" data-section="design" class="nav-link">Design</a>
       <a href="#contact" data-section="contact" class="nav-link">Contact</a>
     </nav>
-    <button id="theme-toggle" class="icon-button" aria-label="Toggle theme">
-      <i class="ri-sun-line"></i>
-    </button>
+
+    <div class="header-actions">
+      <button
+        id="theme-toggle"
+        class="theme-pill"
+        type="button"
+        aria-label="Switch between Black &amp; Gold and White &amp; Pink themes"
+        aria-pressed="false"
+      >
+        <span class="theme-pill-orb" aria-hidden="true">
+          <svg class="icon-dark" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+            <path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4L12 2z"/>
+          </svg>
+          <svg class="icon-light" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+            <path d="M12 3a3.5 3.5 0 0 1 3.3 4.7 3.5 3.5 0 0 1 4.6 4.6A3.5 3.5 0 0 1 15.3 17a3.5 3.5 0 0 1-6.6 0A3.5 3.5 0 0 1 4.1 12.3a3.5 3.5 0 0 1 4.6-4.6A3.5 3.5 0 0 1 12 3zm0 6.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/>
+          </svg>
+        </span>
+        <span class="theme-pill-label" id="theme-label">Black &amp; Gold</span>
+      </button>
+
+      <button
+        id="mobile-menu-toggle"
+        class="icon-button mobile-only"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <i class="ri-menu-4-line"></i>
+      </button>
+    </div>
   </header>
 
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <h1>
-        Frontend Developer & <span>UI/UX Designer</span>
-      </h1>
-      <p class="hero-subtitle">
-        3rd-year Computer Science student crafting modern, animated,
-        and user-focused web experiences. Currently growing into full‑stack
-        development with Node.js and modern tooling.
-      </p>
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="#home" data-section="home" class="mobile-nav-link">Home</a>
+      <a href="#about" data-section="about" class="mobile-nav-link">About &amp; GitHub</a>
+      <a href="#skills" data-section="skills" class="mobile-nav-link">Skills</a>
+      <a href="#projects" data-section="projects" class="mobile-nav-link">Projects</a>
+      <a href="#design" data-section="design" class="mobile-nav-link">UI/UX Design</a>
+      <a href="#contact" data-section="contact" class="mobile-nav-link">Contact</a>
+    </nav>
+  </div>
 
-      <div class="hero-tags">
-        <span>React</span>
-        <span>TypeScript</span>
-        <span>Tailwind‑inspired UI</span>
-        <span>Figma</span>
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="status-badge reveal" data-reveal>
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Ambo University · Adama, Ethiopia</span>
+        </div>
+
+        <h1 class="hero-title reveal" data-reveal>
+          <span class="title-line">Crafting Digital</span>
+          <span class="title-line">
+            Experiences as a
+            <span class="accent-gradient" id="role-rotator">Frontend Developer</span>
+          </span>
+        </h1>
+
+        <p class="hero-subtitle reveal" data-reveal>
+          I’m <strong>Dureti Siraj</strong>, a 4th-year Computer Science student blending
+          expressive motion, UI/UX precision, and clean <strong>TypeScript &amp; React</strong>
+          engineering into memorable web products.
+        </p>
+
+        <div class="hero-tags reveal" data-reveal>
+          <span><i class="ri-reactjs-line"></i> React &amp; TypeScript</span>
+          <span><i class="ri-quill-pen-line"></i> Figma UI/UX</span>
+          <span><i class="ri-nodejs-line"></i> Node.js &amp; Firebase</span>
+          <span><i class="ri-award-line"></i> freeCodeCamp Certified</span>
+        </div>
+
+        <div class="hero-buttons reveal" data-reveal>
+          <a href="#projects" class="btn primary magnetic" data-section="projects">
+            <span>Explore Work</span>
+            <i class="ri-arrow-right-up-line"></i>
+          </a>
+          <a
+            href="https://github.com/dura-s"
+            class="btn outline magnetic"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="ri-github-fill"></i>
+            <span>@dura-s</span>
+          </a>
+          <a href="#contact" class="btn ghost magnetic" data-section="contact">
+            <span>Contact Me</span>
+          </a>
+        </div>
       </div>
 
-      <div class="hero-buttons">
-        <a href="#projects" class="btn primary">View My Work</a>
-        <a href="#contact" class="btn outline">Contact Me</a>
+      <div class="hero-visual reveal" data-reveal>
+        <div class="portrait-stage" id="portrait-stage">
+          <div class="orbit-ring ring-outer" aria-hidden="true"></div>
+          <div class="orbit-ring ring-inner" aria-hidden="true"></div>
+          <div class="portrait-glow" aria-hidden="true"></div>
+
+          <div class="portrait-frame">
+            <img src="du.jpg" alt="Dureti Siraj — Frontend Developer and UI/UX Designer" />
+          </div>
+
+          <div class="float-chip chip-top">
+            <i class="ri-git-repository-line"></i>
+            <div>
+              <strong id="hero-repo-count" data-count="13" data-duration="1400">0</strong>
+              <span>GitHub Repos</span>
+            </div>
+          </div>
+
+          <div class="float-chip chip-bottom">
+            <i class="ri-rocket-2-line"></i>
+            <div>
+              <strong>Live on Vercel</strong>
+              <span>NOVA &amp; Buusaa-Gonofaa</span>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="hero-image">
-      <div class="glow"></div>
-      <img src="du.jpg" alt="Dureti Siraj">
-    </div>
-  </section>
+    <!-- ABOUT & LIVE GITHUB PULSE -->
+    <section class="about" id="about">
+      <div class="section-heading reveal" data-reveal>
+        <span class="eyebrow">01 / Identity &amp; Telemetry</span>
+        <h2>About Me &amp; Live GitHub Pulse</h2>
+      </div>
 
-  <!-- ABOUT -->
-  <section class="about" id="about">
-    <h2>About Me</h2>
-    <p>
-      I’m <strong>Dureti Siraj</strong>, a Computer Science student with a strong
-      focus on frontend development and UI/UX design. I combine clean, accessible
-      interfaces with smooth interactions to build engaging digital experiences.
-      Right now I’m deepening my skills in TypeScript, React, and backend
-      development using Node.js.
-    </p>
-  </section>
+      <div class="bento-grid">
+        <article class="bento-card about-narrative glass-card reveal" data-reveal>
+          <div class="card-kicker">
+            <i class="ri-user-star-line"></i>
+            <span>Dureti Siraj · 4th-Year CS Student</span>
+          </div>
+          <h3>Designing with empathy. Engineering with precision.</h3>
+          <p>
+            Currently a 4th-year Computer Science student at <strong>Ambo University</strong> in
+            Adama, Ethiopia, I bridge the gap between visual storytelling in Figma and resilient
+            frontend systems in <strong>TypeScript, React, and Next-gen CSS</strong>.
+          </p>
+          <p>
+            From trilingual community finance platforms (<em>Buusaa-Gonofaa</em>) to AI-assisted
+            learning spaces (<em>NOVA</em>) and certified React applications, I build interfaces
+            that feel effortless, responsive, and purposeful.
+          </p>
 
-  <!-- SKILLS -->
-  <section class="skills" id="skills">
-    <h2>Skills</h2>
-    <div class="skills-track">
-      <i class="ri-terminal-box-line" title="C++"></i>
-      <i class="ri-css3-fill" title="CSS3"></i>
-      <i class="ri-figma-fill" title="Figma"></i>
-      <i class="ri-github-fill" title="Git"></i>
-      <i class="ri-html5-fill" title="HTML5"></i>
-      <i class="ri-cup-line" title="Java"></i>
-      <i class="ri-javascript-fill" title="JavaScript"></i>
-      <i class="ri-database-2-line" title="MySQL"></i>
-      <i class="ri-image-edit-fill" title="Photoshop"></i>
-      <i class="ri-code-line" title="PHP"></i>
-      <i class="ri-python-fill" title="Python"></i>
-      <i class="ri-reactjs-fill" title="React"></i>
-      <!-- Duplicate for seamless scroll -->
-      <i class="ri-terminal-box-line" title="C++"></i>
-      <i class="ri-css3-fill" title="CSS3"></i>
-      <i class="ri-figma-fill" title="Figma"></i>
-      <i class="ri-github-fill" title="Git"></i>
-      <i class="ri-html5-fill" title="HTML5"></i>
-      <i class="ri-cup-line" title="Java"></i>
-      <i class="ri-javascript-fill" title="JavaScript"></i>
-      <i class="ri-database-2-line" title="MySQL"></i>
-      <i class="ri-image-edit-fill" title="Photoshop"></i>
-      <i class="ri-code-line" title="PHP"></i>
-      <i class="ri-python-fill" title="Python"></i>
-      <i class="ri-reactjs-fill" title="React"></i>
-    </div>
+          <div class="mini-metrics">
+            <div class="metric-box">
+              <strong data-count="13" data-duration="1500" id="metric-repos">0</strong>
+              <span>Public Repositories</span>
+            </div>
+            <div class="metric-box">
+              <strong data-count="4" data-suffix="+" data-duration="1100" id="metric-demos">0</strong>
+              <span>Live Deployments</span>
+            </div>
+            <div class="metric-box">
+              <strong data-count="3" data-duration="1000">0</strong>
+              <span>Figma Prototypes</span>
+            </div>
+          </div>
+        </article>
 
-    <div class="tools-grid" aria-label="Languages and tools">
-      <div class="tool-card"><i class="ri-html5-fill"></i><span>HTML5</span></div>
-      <div class="tool-card"><i class="ri-css3-fill"></i><span>CSS3</span></div>
-      <div class="tool-card"><i class="ri-javascript-fill"></i><span>JavaScript</span></div>
-      <div class="tool-card"><i class="ri-code-s-slash-line"></i><span>TypeScript</span></div>
-      <div class="tool-card"><i class="ri-reactjs-fill"></i><span>React</span></div>
-      <div class="tool-card"><i class="ri-nodejs-fill"></i><span>Node.js</span></div>
-      <div class="tool-card"><i class="ri-database-2-line"></i><span>MySQL</span></div>
-      <div class="tool-card"><i class="ri-github-fill"></i><span>Git & GitHub</span></div>
-      <div class="tool-card"><i class="ri-figma-fill"></i><span>Figma</span></div>
-      <div class="tool-card"><i class="ri-brush-line"></i><span>UI/UX</span></div>
-      <div class="tool-card"><i class="ri-terminal-box-line"></i><span>C++</span></div>
-      <div class="tool-card"><i class="ri-cup-line"></i><span>Java</span></div>
-      <div class="tool-card"><i class="ri-code-line"></i><span>PHP</span></div>
-      <div class="tool-card"><i class="ri-python-fill"></i><span>Python</span></div>
-    </div>
-  </section>
+        <article class="bento-card github-pulse glass-card reveal" data-reveal>
+          <div class="pulse-header">
+            <div class="pulse-identity">
+              <img
+                id="gh-avatar"
+                src="https://avatars.githubusercontent.com/u/226129856?v=4"
+                alt="dura-s GitHub Avatar"
+              />
+              <div>
+                <h3 id="gh-name">Dureti Siraj</h3>
+                <a
+                  href="https://github.com/dura-s"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="gh-handle"
+                >
+                  github.com/dura-s <i class="ri-external-link-line"></i>
+                </a>
+              </div>
+            </div>
+            <button
+              id="refresh-github"
+              class="icon-button small"
+              type="button"
+              title="Refresh live GitHub stats"
+              aria-label="Refresh live GitHub stats"
+            >
+              <i class="ri-refresh-line"></i>
+            </button>
+          </div>
 
-  <!-- PROJECTS -->
-  <section class="projects" id="projects">
-    <h2>Projects</h2>
-    <p class="section-lead">
-      Selected work from my GitHub, with tech stack and demos (when available).
-    </p>
+          <div class="gh-meta-row">
+            <span><i class="ri-map-pin-line"></i> <em id="gh-location">Ethiopia, Adama</em></span>
+            <span><i class="ri-building-2-line"></i> <em id="gh-company">Ambo University</em></span>
+          </div>
 
-    <div class="projects-toolbar">
-      <input
-        id="project-search"
-        class="input"
-        type="search"
-        placeholder="Search projects (e.g. NOVA, TypeScript)…"
-        autocomplete="off"
-      >
-      <div id="project-filters" class="filters" aria-label="Project filters"></div>
-    </div>
+          <div class="gh-stats-strip">
+            <div class="gh-stat">
+              <span class="label">Repos</span>
+              <strong id="gh-repos" data-count="13" data-duration="1400">0</strong>
+            </div>
+            <div class="gh-stat">
+              <span class="label">Followers</span>
+              <strong id="gh-followers" data-count="2" data-duration="900">0</strong>
+            </div>
+            <div class="gh-stat">
+              <span class="label">Stars</span>
+              <strong id="gh-stars" data-count="1" data-duration="900">0</strong>
+            </div>
+          </div>
 
-    <div id="project-grid" class="project-grid" aria-live="polite"></div>
-    <div id="project-empty" class="empty-state" hidden>
-      <p>No projects match your search.</p>
-    </div>
-  </section>
+          <div class="lang-breakdown">
+            <div class="lang-head">
+              <span>Repository Language Footprint</span>
+              <span id="gh-sync-status" class="sync-status">Synced via GitHub API</span>
+            </div>
+            <div class="lang-bar" id="gh-lang-bar" aria-label="Language distribution"></div>
+            <div class="lang-legend" id="gh-lang-legend"></div>
+          </div>
 
-  <!-- UI/UX DESIGN -->
-  <section class="design" id="design">
-    <h2>UI/UX Design Projects</h2>
-    <p class="section-lead">
-      Explore my live Figma UI/UX projects below:
-    </p>
+          <div class="latest-activity" id="gh-latest-repo">
+            <i class="ri-git-commit-line"></i>
+            <span>Latest highlight: <strong>Buusaa-Gonofaa</strong> · TypeScript</span>
+          </div>
+        </article>
+      </div>
+    </section>
 
-    <div class="design-grid">
-      <article class="design-card">
-        <h3>Food App</h3>
-        <p>Modern food delivery and discovery app UI/UX design.</p>
-        <div class="project-meta">
-          <span>Figma</span>
-          <span>UI/UX</span>
+    <!-- SKILLS -->
+    <section class="skills" id="skills">
+      <div class="section-heading reveal" data-reveal>
+        <span class="eyebrow">02 / Technical Stack</span>
+        <h2>Skills &amp; Craftsmanship</h2>
+        <p class="section-lead">
+          A dual-discipline toolkit spanning modern frontend engineering, core computer science, and interactive UI/UX design.
+        </p>
+      </div>
+
+      <div class="marquee-shell reveal" data-reveal>
+        <div class="skills-track track-forward">
+          <span><i class="ri-reactjs-fill"></i> React</span>
+          <span><i class="ri-code-s-slash-line"></i> TypeScript</span>
+          <span><i class="ri-javascript-fill"></i> JavaScript</span>
+          <span><i class="ri-figma-fill"></i> Figma</span>
+          <span><i class="ri-html5-fill"></i> HTML5</span>
+          <span><i class="ri-css3-fill"></i> CSS3</span>
+          <span><i class="ri-nodejs-fill"></i> Node.js</span>
+          <span><i class="ri-database-2-line"></i> MySQL</span>
+          <span><i class="ri-python-fill"></i> Python</span>
+          <span><i class="ri-github-fill"></i> Git &amp; GitHub</span>
+          <!-- Duplicate for seamless loop -->
+          <span><i class="ri-reactjs-fill"></i> React</span>
+          <span><i class="ri-code-s-slash-line"></i> TypeScript</span>
+          <span><i class="ri-javascript-fill"></i> JavaScript</span>
+          <span><i class="ri-figma-fill"></i> Figma</span>
+          <span><i class="ri-html5-fill"></i> HTML5</span>
+          <span><i class="ri-css3-fill"></i> CSS3</span>
+          <span><i class="ri-nodejs-fill"></i> Node.js</span>
+          <span><i class="ri-database-2-line"></i> MySQL</span>
+          <span><i class="ri-python-fill"></i> Python</span>
+          <span><i class="ri-github-fill"></i> Git &amp; GitHub</span>
         </div>
-        <div class="figma-embed">
-          <iframe style="border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 8px; width: 100%; min-height: 400px;" allowfullscreen src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/LLWK6fWBgj4uojIDWdQlT6/foodweb?m=auto&t=eEN9lFFMXqownsGW-6"></iframe>
-        </div>
-        <div class="project-links">
-          <a href="https://www.figma.com/design/LLWK6fWBgj4uojIDWdQlT6/foodweb?m=auto&t=eEN9lFFMXqownsGW-6" class="link" target="_blank">Open in Figma</a>
-        </div>
-      </article>
 
-      <article class="design-card">
-        <h3>Agriculture App</h3>
-        <p>UI/UX for an agriculture management and marketplace platform.</p>
-        <div class="project-meta">
-          <span>Figma</span>
-          <span>UI/UX</span>
+        <div class="skills-track track-reverse">
+          <span><i class="ri-layout-masonry-line"></i> Tailwind UI</span>
+          <span><i class="ri-fire-line"></i> Firebase</span>
+          <span><i class="ri-terminal-box-line"></i> C++</span>
+          <span><i class="ri-cup-line"></i> Java</span>
+          <span><i class="ri-code-line"></i> PHP</span>
+          <span><i class="ri-image-edit-fill"></i> Photoshop</span>
+          <span><i class="ri-sparkling-line"></i> Micro-Interactions</span>
+          <span><i class="ri-responsive-line"></i> Responsive Systems</span>
+          <!-- Duplicate for seamless loop -->
+          <span><i class="ri-layout-masonry-line"></i> Tailwind UI</span>
+          <span><i class="ri-fire-line"></i> Firebase</span>
+          <span><i class="ri-terminal-box-line"></i> C++</span>
+          <span><i class="ri-cup-line"></i> Java</span>
+          <span><i class="ri-code-line"></i> PHP</span>
+          <span><i class="ri-image-edit-fill"></i> Photoshop</span>
+          <span><i class="ri-sparkling-line"></i> Micro-Interactions</span>
+          <span><i class="ri-responsive-line"></i> Responsive Systems</span>
         </div>
-        <div class="figma-embed">
-          <iframe style="border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 8px; width: 100%; min-height: 400px;" allowfullscreen src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/9GnQUM3geDt3kUxieDU45F/agriculture?m=auto&t=eEN9lFFMXqownsGW-6"></iframe>
-        </div>
-        <div class="project-links">
-          <a href="https://www.figma.com/design/9GnQUM3geDt3kUxieDU45F/agriculture?m=auto&t=eEN9lFFMXqownsGW-6" class="link" target="_blank">Open in Figma</a>
-        </div>
-      </article>
+      </div>
 
-      <article class="design-card">
-        <h3>Coffee App</h3>
-        <p>UI/UX for a coffee ordering and discovery mobile app.</p>
-        <div class="project-meta">
-          <span>Figma</span>
-          <span>UI/UX</span>
+      <div class="skill-pillars">
+        <article class="pillar-card glass-card reveal" data-reveal>
+          <div class="pillar-icon"><i class="ri-window-line"></i></div>
+          <h3>Frontend Architecture</h3>
+          <p>Accessible, component-driven interfaces with fluid CSS motion and strict TypeScript.</p>
+          <div class="pillar-tags">
+            <span>React</span><span>TypeScript</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>Tailwind</span>
+          </div>
+        </article>
+
+        <article class="pillar-card glass-card reveal" data-reveal>
+          <div class="pillar-icon"><i class="ri-server-line"></i></div>
+          <h3>Backend &amp; Core CS</h3>
+          <p>Expanding full-stack capabilities alongside strong computer science fundamentals.</p>
+          <div class="pillar-tags">
+            <span>Node.js</span><span>Firebase</span><span>MySQL</span><span>Python</span><span>Java</span><span>C++</span><span>PHP</span>
+          </div>
+        </article>
+
+        <article class="pillar-card glass-card reveal" data-reveal>
+          <div class="pillar-icon"><i class="ri-palette-line"></i></div>
+          <h3>UI/UX &amp; Prototyping</h3>
+          <p>Human-centered wireframes, interactive prototypes, and expressive visual systems.</p>
+          <div class="pillar-tags">
+            <span>Figma</span><span>UI/UX Systems</span><span>Photoshop</span><span>Design Tokens</span><span>Git &amp; GitHub</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="projects" id="projects">
+      <div class="section-heading reveal" data-reveal>
+        <span class="eyebrow">03 / GitHub Portfolio</span>
+        <h2>Featured &amp; GitHub Projects</h2>
+        <p class="section-lead">
+          Live applications, frontend utilities, and real-world platforms synced from my GitHub — complete with interactive previews and case-study breakdowns.
+        </p>
+      </div>
+
+      <div class="projects-toolbar reveal" data-reveal>
+        <div class="search-wrap">
+          <i class="ri-search-line"></i>
+          <input
+            id="project-search"
+            class="input"
+            type="search"
+            placeholder="Search projects (e.g. Buusaa, NOVA, React, TypeScript)…"
+            autocomplete="off"
+          />
         </div>
-        <div class="figma-embed">
-          <iframe style="border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 8px; width: 100%; min-height: 400px;" allowfullscreen src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/R0PyK7JYx28XEBhIKqe3ck/project?m=auto&t=eEN9lFFMXqownsGW-6"></iframe>
+        <div id="project-filters" class="filters" aria-label="Filter projects by stack"></div>
+      </div>
+
+      <div id="project-grid" class="project-grid" aria-live="polite"></div>
+
+      <div id="project-empty" class="empty-state" hidden>
+        <i class="ri-folder-unknow-line"></i>
+        <p>No projects match your current search or filter.</p>
+      </div>
+    </section>
+
+    <!-- UI/UX DESIGN -->
+    <section class="design" id="design">
+      <div class="section-heading reveal" data-reveal>
+        <span class="eyebrow">04 / Figma Studio</span>
+        <h2>UI/UX Design Prototypes</h2>
+        <p class="section-lead">
+          Interactive Figma design systems — switch between projects or open them directly in Figma.
+        </p>
+      </div>
+
+      <div class="design-tabs reveal" data-reveal role="tablist" aria-label="Figma prototype selector">
+        <button class="design-tab active" type="button" data-design="all" role="tab" aria-selected="true">
+          All Prototypes
+        </button>
+        <button class="design-tab" type="button" data-design="food" role="tab" aria-selected="false">
+          Food Delivery App
+        </button>
+        <button class="design-tab" type="button" data-design="agriculture" role="tab" aria-selected="false">
+          Agriculture Platform
+        </button>
+        <button class="design-tab" type="button" data-design="coffee" role="tab" aria-selected="false">
+          Coffee Mobile App
+        </button>
+      </div>
+
+      <div class="design-grid" id="design-grid">
+        <article class="design-card glass-card reveal" data-reveal data-design-card="food">
+          <div class="design-card-head">
+            <div>
+              <h3>Food App</h3>
+              <p>Modern food delivery &amp; discovery UI/UX flow with clean checkout ergonomics.</p>
+            </div>
+            <span class="design-badge">Figma</span>
+          </div>
+          <div class="figma-embed">
+            <iframe
+              loading="lazy"
+              title="Food App Figma Prototype"
+              allowfullscreen
+              src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/LLWK6fWBgj4uojIDWdQlT6/foodweb?m=auto&t=eEN9lFFMXqownsGW-6"
+            ></iframe>
+          </div>
+          <div class="project-links">
+            <a
+              href="https://www.figma.com/design/LLWK6fWBgj4uojIDWdQlT6/foodweb?m=auto&t=eEN9lFFMXqownsGW-6"
+              class="link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="ri-figma-line"></i> Open in Figma
+            </a>
+          </div>
+        </article>
+
+        <article class="design-card glass-card reveal" data-reveal data-design-card="agriculture">
+          <div class="design-card-head">
+            <div>
+              <h3>Agriculture App</h3>
+              <p>UI/UX for an agriculture management, advisory, and marketplace platform.</p>
+            </div>
+            <span class="design-badge">Figma</span>
+          </div>
+          <div class="figma-embed">
+            <iframe
+              loading="lazy"
+              title="Agriculture App Figma Prototype"
+              allowfullscreen
+              src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/9GnQUM3geDt3kUxieDU45F/agriculture?m=auto&t=eEN9lFFMXqownsGW-6"
+            ></iframe>
+          </div>
+          <div class="project-links">
+            <a
+              href="https://www.figma.com/design/9GnQUM3geDt3kUxieDU45F/agriculture?m=auto&t=eEN9lFFMXqownsGW-6"
+              class="link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="ri-figma-line"></i> Open in Figma
+            </a>
+          </div>
+        </article>
+
+        <article class="design-card glass-card reveal" data-reveal data-design-card="coffee">
+          <div class="design-card-head">
+            <div>
+              <h3>Coffee App</h3>
+              <p>Warm tactile UI/UX for a specialty coffee ordering and discovery mobile app.</p>
+            </div>
+            <span class="design-badge">Figma</span>
+          </div>
+          <div class="figma-embed">
+            <iframe
+              loading="lazy"
+              title="Coffee App Figma Prototype"
+              allowfullscreen
+              src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/R0PyK7JYx28XEBhIKqe3ck/project?m=auto&t=eEN9lFFMXqownsGW-6"
+            ></iframe>
+          </div>
+          <div class="project-links">
+            <a
+              href="https://www.figma.com/design/R0PyK7JYx28XEBhIKqe3ck/project?m=auto&t=eEN9lFFMXqownsGW-6"
+              class="link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="ri-figma-line"></i> Open in Figma
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="section-heading reveal" data-reveal>
+        <span class="eyebrow">05 / Connect</span>
+        <h2>Let’s Build Something Impactful</h2>
+      </div>
+
+      <div class="contact-layout">
+        <div class="contact-info glass-card reveal" data-reveal>
+          <h3>Open to collaborations, internships &amp; creative builds.</h3>
+          <p>
+            Have a web product, frontend role, or UI/UX collaboration in mind? Send a direct note
+            or connect across GitHub and LinkedIn.
+          </p>
+
+          <div class="contact-direct">
+            <a href="mailto:hasinasiraj23@gmail.com" class="contact-chip">
+              <i class="ri-mail-send-line"></i>
+              <span>hasinasiraj23@gmail.com</span>
+            </a>
+            <div class="contact-chip">
+              <i class="ri-map-pin-2-line"></i>
+              <span>Adama, Oromia, Ethiopia</span>
+            </div>
+          </div>
+
+          <div class="socials">
+            <a
+              href="https://github.com/dura-s"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              class="social-btn magnetic"
+            >
+              <i class="ri-github-fill"></i>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/dureti-siraj"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              class="social-btn magnetic"
+            >
+              <i class="ri-linkedin-box-fill"></i>
+            </a>
+            <a
+              href="mailto:hasinasiraj23@gmail.com"
+              aria-label="Email"
+              class="social-btn magnetic"
+            >
+              <i class="ri-mail-fill"></i>
+            </a>
+          </div>
         </div>
-        <div class="project-links">
-          <a href="https://www.figma.com/design/R0PyK7JYx28XEBhIKqe3ck/project?m=auto&t=eEN9lFFMXqownsGW-6" class="link" target="_blank">Open in Figma</a>
-        </div>
-      </article>
-    </div>
-  </section>
 
-  <!-- CONTACT -->
-  <section class="contact" id="contact">
-    <h2>Contact Me</h2>
-    <p>
-      Have a project, internship, or collaboration in mind?
-      Let’s build something impactful together.
-    </p>
-
-    <form id="contact-form">
-
-      <!-- Replace YOUR_FORMSPREE_ENDPOINT with your Formspree endpoint after signup -->
-      <form id="contact-form" action="https://formspree.io/f/mdalbyry" method="POST">
-        <input type="text" name="name" placeholder="Your Name" required>
-        <input type="email" name="email" placeholder="Your Email" required>
-        <textarea name="message" placeholder="Your Message" required></textarea>
-        <button type="submit" class="btn primary">Send Message</button>
-      </form>
-      <div id="form-success" style="display:none;color:green;margin-top:1em;">Thank you! Your message has been sent.</div>
-      <script>
-        // Show a success message after submission (optional, for better UX)
-        document.getElementById('contact-form').addEventListener('submit', function(e) {
-          setTimeout(function() {
-            document.getElementById('form-success').style.display = 'block';
-          }, 500);
-        });
-      </script>
-
-    <div class="socials">
-      <a href="https://github.com/dura-s" target="_blank"><i class="ri-github-fill"></i></a>
-      <a href="https://www.linkedin.com/in/dureti-siraj" target="_blank"><i class="ri-linkedin-box-fill"></i></a>
-      <a href="mailto:hasinasiraj23@gmail.com"><i class="ri-mail-fill"></i></a>
-    </div>
-  </section>
+        <form
+          id="contact-form"
+          class="contact-form glass-card reveal"
+          data-reveal
+          action="https://formsubmit.co/hasinasiraj23@gmail.com"
+          method="POST"
+          novalidate
+        >
+          <input type="hidden" name="_subject" value="New Portfolio Message for Dureti Siraj" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+          <div class="field">
+            <label for="contact-name">Your Name</label>
+            <input id="contact-name" type="text" name="name" placeholder="Dureti or Alex…" required />
+          </div>
+          <div class="field">
+            <label for="contact-email">Email Address</label>
+            <input id="contact-email" type="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="contact-message">Message</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              placeholder="Tell me about your project or idea…"
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="btn primary magnetic" id="contact-submit">
+            <span>Send Message</span>
+            <i class="ri-send-plane-2-line"></i>
+          </button>
+          <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
 
   <!-- FOOTER -->
-  <footer>
-    <p>© 2026 Dureti Siraj — Designing. Developing. Evolving.</p>
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>© 2026 <strong>Dureti Siraj</strong> — Designing. Developing. Evolving.</p>
+      <a href="#home" class="back-to-top" data-section="home">
+        <span>Back to top</span>
+        <i class="ri-arrow-up-line"></i>
+      </a>
+    </div>
   </footer>
 
+  <!-- PROJECT CASE STUDY MODAL -->
   <div id="project-modal" class="modal" aria-hidden="true">
     <div class="modal-backdrop" data-close="true"></div>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <button class="modal-close icon-button" data-close="true" aria-label="Close project details">
         <i class="ri-close-line"></i>
       </button>
-      <h3 id="modal-title"></h3>
-      <p id="modal-desc" class="modal-desc"></p>
-      <div id="modal-tags" class="project-meta"></div>
-      <div id="modal-links" class="modal-links"></div>
+      <div id="modal-preview" class="modal-preview"></div>
+      <div class="modal-body">
+        <div class="modal-head">
+          <h3 id="modal-title"></h3>
+          <span id="modal-badge" class="project-pill" hidden>Featured</span>
+        </div>
+        <p id="modal-desc" class="modal-desc"></p>
+        <div id="modal-tags" class="project-meta"></div>
+        <ul id="modal-highlights" class="modal-highlights"></ul>
+        <div id="modal-links" class="modal-links"></div>
+      </div>
     </div>
   </div>
 
